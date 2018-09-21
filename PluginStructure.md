@@ -1,8 +1,20 @@
 # The structure of a plugin
 A typical plugin has a more-or-less common structure, although (a) it evolved during the course of the original project, 2015&ndash;2018; (b) Tim often changed the naming conventions arbitrarily due to forgetting what they were; and (c) some plugins require different resources, such as connections to `php` and `mySQL`.
 
+## the basic idea
+Suppose we're looking at a plugin named `foo`. 
+* `foo.html` file defines the overall visual appearance, aided by its associated `foo.css`. 
+* A `<script>` block in `foo.html` executes `foo.initilize()`, which is defined along with the global `foo` in `foo.js`. 
+* `foo.initialize` calls `foo.CODAPconnect.initialize()`, which sets up the `iFrame` and creates the initial dataContext. It also restores `foo.state` if we are using it for saving game state.
+* A routine in `foo.ui` &mdash; possibly `foo.ui.update()` &mdash; adjusts the visibility of DOM elements and their text to reflect the game state. 
+* Event listeners, either explicitly defined or mentioned in the html, for example, in `onclick` clauses, call functions defined in files such as `foo.js` or `foo.userActions.js`. This is how user actions affect the game state. 
+* When an action results in a change in CODAP, for example, a new case to be added, a routine is called in `foo.codapConnect` to perform that task.
+* When an action is complete, we call `foo.ui.update()` or its equivalent in order to change the display.
+
+Of course, there are _many_ more details, but that's the basic pattern.
+
 ## the main directory
-A plugin named `foo` resides in `/plugins/foo/`. Most of the code sits in that file, with other resources in subfolders such as `art/` or `data/`.
+A plugin named `foo` resides in `/plugins/foo/`. Most of the code sits in that directory, with other resources in subfolders such as `art/` or `data/`.
 
 ## the html file
 This is named `foo.html`
@@ -128,6 +140,11 @@ In this example, suppose some other routine needs game data from the DB. It call
 * creates a `Request` object that includes the commands as well as the URL for the php file (which depends on `whence` as well);
 * finally performs the `fetch()`, awaits its completion (it's a `Promise`), and returns `theResult`;
 * extracts the JSON version of `theResult` and returns that JSON.
+
+## foo.ui.js
+This file is responsible for adjusting the UI. This mostly involves
+* Changing the text of items, for example, updating the current time, reporting the number of widgets in a bin, or changing the text of a button from `start` to `stop`.
+* Changing the visibility of DOM objects, for example, by hiding buttons that are not relevant.
 
 ## foo.model.js
 
