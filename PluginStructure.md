@@ -1,5 +1,5 @@
 # The structure of a plugin
-A typical plugin has a more-or-less common structure, although (a) it evolved during the course of the original project, 2015&ndash;2018; (b) Tim often changed, arbitrarily, the naming conventions, often slightly, due to forgetting what they were; and (c) some plugins require different resources, such as connections to `php` and `mySQL`.
+A typical plugin has a more-or-less common structure, although (a) it evolved during the course of the original project, 2015&ndash;2018; (b) Tim often changed the naming conventions arbitrarily due to forgetting what they were; and (c) some plugins require different resources, such as connections to `php` and `mySQL`.
 
 ## the main directory
 A plugin named `foo` resides in `/plugins/foo/`. Most of the code sits in that file, with other resources in subfolders such as `art/` or `data/`.
