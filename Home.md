@@ -3,7 +3,7 @@ In this wiki. we will explain about the various CODAP plugins contained in here,
 
 ***
 
-* [PluginStructure](Structure) &mdash; the typical structure of a plugin, with code examples
+* [Structure](PluginStructure) &mdash; the typical structure of a plugin, with code examples
 * [Common](common) &mdash; a folder of common files, often included in plugins
 * [Stebbins](Stebbins) &mdash; natural selection environment
 
