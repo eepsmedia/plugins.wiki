@@ -3,5 +3,6 @@ In this wiki. we will explain about the various CODAP plugins contained in here,
 
 ***
 
-* [Stebbins](Stebbins)
+* [Common](common) --- a folder of common files, often included in plugins
+* [Stebbins](Stebbins) --- natural selection environment
 
