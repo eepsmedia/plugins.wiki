@@ -6,4 +6,7 @@ In this wiki. we will explain about the various CODAP plugins contained in here,
 * [Structure](PluginStructure) &mdash; the typical structure of a plugin, with code examples
 * [Common](common) &mdash; a folder of common files, often included in plugins
 * [Stebbins](Stebbins) &mdash; natural selection environment
+* [BARTY] &mdash; investigating patterns in BART data
+* [ACS] &mdash; a portal to ACS data
+* [NHANES] &mdash; a portal to NHANES data
 
