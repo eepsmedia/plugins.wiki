@@ -5,6 +5,7 @@ In this wiki. we will explain about the various CODAP plugins contained in here,
 
 * [Structure](PluginStructure) &mdash; the typical structure of a plugin, with code examples
 * [Common](common) &mdash; a folder of common files, often included in plugins
+* [php and mySQL](phpMySQL) &mdash; how we connect to databases in these early versions
 * [Stebbins](Stebbins) &mdash; natural selection environment
 * [BARTY](barty) &mdash; investigating patterns in BART data
 * [ACS](acs) &mdash; a portal to ACS data
