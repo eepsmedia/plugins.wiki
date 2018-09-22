@@ -86,60 +86,9 @@ In this example, we have finally gotten wise to asynchronous coding (note the `a
 
 If the plugin needs a database (we've used `mySQL` during prototyping, but changing to something better would make sense), you will need php to communicate with it. 
 
-This file contains routines that set up the parameters for a specific task, and one method that actually makes the call. We are using the `Fetch` system of communicating. Here are two routines from `fish.phpConnector.js` for your perusal:
+This file contains routines that set up the parameters for a specific task, and one method that actually makes the call. We are using the `Fetch` system of communicating. 
 
-```
-    sendCommand: async function (iCommands) {
-        const theCommand = iCommands.c;
-
-        let theBody = new FormData();
-        for (let key in iCommands) {
-            if (iCommands.hasOwnProperty(key)) {
-                theBody.append(key, iCommands[key])
-            }
-        }
-        theBody.append("whence", fish.whence);      //  here is where the JS tells the PHP which server we're on.
-
-        let theRequest = new Request(
-            fish.constants.kBaseURL[fish.whence],
-            {method: 'POST', body: theBody, headers: new Headers()}
-        );
-
-        try {
-            const theResult = await fetch(theRequest);   // here (finally) is the fetch!
-            if (theResult.ok) {
-                const theJSON = await theResult.json();
-                return theJSON;
-            } else {
-                console.error("sendCommand error: " + theResult.statusText);
-            }
-        }
-        catch (msg) {
-            console.log('fetch sequence error: ' + msg);
-        }
-    },
-
-    getGameData: async function () {
-        try {
-            const theCommands = {"c": "gameData", "gameCode": fish.state.gameCode};
-            const iData = await fish.phpConnector.sendCommand(theCommands);
-            return iData;
-        }
-
-        catch (msg) {
-            console.log('get game data error: ' + msg);
-        }
-    },
-
-```
-In this example, suppose some other routine needs game data from the DB. It calls `await fish.phpConnector.getGameData()`. This is the bottom routine in the example. That function constructs the commands that php will need (they will be `$_REQUEST` variables on the inside) in the object `theCommands`. Then it asks `sendCommand` to send them.
-
-`sendCommand`, for its part, does a little dance. It:
-* translates the commands object into a `FormData` called `theBody`;
-* adds an extra command, `whence`, which tells us what system we're on (e.g., `"local"`);
-* creates a `Request` object that includes the commands as well as the URL for the php file (which depends on `whence` as well);
-* finally performs the `fetch()`, awaits its completion (it's a `Promise`), and returns `theResult`;
-* extracts the JSON version of `theResult` and returns that JSON.
+See more details in [a page about php and mySQL](phpMySQL).
 
 ## foo.ui.js
 This file is responsible for adjusting the UI. This mostly involves
