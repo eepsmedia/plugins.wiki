@@ -57,7 +57,11 @@ Let's see how to use the Fetch API. Here are two routines from `acs.DBconnect.js
         iAtts.forEach( a => tAttNames.push("`" + a.name + "`" ));   
 
         try {
-            const theCommands = {"c": "getCases", "atts": "," + tAttNames.join(','), "n" : tSampleSize};
+            const theCommands = {
+               "c": "getCases", 
+               "atts": "," + tAttNames.join(','), 
+               "n" : tSampleSize
+            };
             const iData = await acs.DBconnect.sendCommand(theCommands);
             return iData;
         }
@@ -83,7 +87,7 @@ The basics of the communication is that `fetch()` specifies the URL of the `foo.
 
 Remember the javascript object `theCommands`? We have access to that in php; the object gets delivered as an associative array called `$_REQUEST`. So you will see something like this (from `acs.php`):
 ```
-$DBH = CODAP_MySQL_connect("localhost", $user, $pass, $dbname);     //  works under MAMP....
+$DBH = CODAP_MySQL_connect("localhost", $user, $pass, $dbname);  // get that handle!
 
 //  this is the overall command, the only required part of the POST:
 $command = $_REQUEST["c"];     
@@ -138,7 +142,7 @@ include 'foo.establishCredentials.php';     //  tells us where the credentials a
 header('Access-Control-Allow-Origin: *');
 include '../common/TE_DBCommon.php';    // basic functions for connections and queries
 
-$DBH = CODAP_MySQL_connect("localhost", $user, $pass, $dbname);     //  works under MAMP....
+$DBH = CODAP_MySQL_connect("localhost", $user, $pass, $dbname);   
 ```
 The `establishCredential.php` code defines `$user`, `$pass`, and `$dbname`. We will need the output of the connect function, `$DBH`, for every interaction with the database.
 
@@ -146,8 +150,9 @@ The `establishCredential.php` code defines `$user`, `$pass`, and `$dbname`. We w
 #### Constructing and executing queries
 Now let's look again at that `switch` structure:
 ```
-$DBH = CODAP_MySQL_connect("localhost", $user, $pass, $dbname);     //  works under MAMP....
-$command = $_REQUEST["c"];     //  this is the overall command, the only required part of the POST
+$DBH = CODAP_MySQL_connect("localhost", $user, $pass, $dbname); 
+ //  this is the overall command, the only required part of the POST 
+$command = $_REQUEST["c"];    
 
 switch ($command) {
     case 'getCases':
