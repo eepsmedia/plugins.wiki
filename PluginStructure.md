@@ -10,6 +10,7 @@ Suppose we're looking at a plugin named `foo`.
 * Event listeners, either explicitly defined or mentioned in the html, for example, in `onclick` clauses, call functions defined in files such as `foo.js` or `foo.userActions.js`. This is how user actions affect the game state. 
 * When an action results in a change in CODAP, for example, a new case to be added, a routine is called in `foo.codapConnect` to perform that task.
 * When an action is complete, we call `foo.ui.update()` or its equivalent in order to change the display.
+* `foo.php`: if `foo` needs to communicate with a database, that probably happens in php.
 
 Of course, there are _many_ more details, but that's the basic pattern.
 
