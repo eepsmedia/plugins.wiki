@@ -185,3 +185,5 @@ switch ($command) {
 $jout = json_encode($out);
 echo $jout;
 ```
+
+and _that_ (if you follow it back and back) becomes `iData` in javascript, returned in `getCasesFromDB()`, way up near the top of this page.
