@@ -53,7 +53,8 @@ Let's see how to use the Fetch API. Here are two routines from `acs.DBconnect.js
         const tSampleSize = document.getElementById("sampleSizeInput").value;
 
         let tAttNames = [];
-        iAtts.forEach( a => tAttNames.push("`" + a.name + "`" ));   //  iAtts is an array, we need a comma-separated string
+        //  iAtts is an array, we need a comma-separated string:
+        iAtts.forEach( a => tAttNames.push("`" + a.name + "`" ));   
 
         try {
             const theCommands = {"c": "getCases", "atts": "," + tAttNames.join(','), "n" : tSampleSize};
@@ -84,7 +85,8 @@ Remember the javascript object `theCommands`? We have access to that in php; the
 ```
 $DBH = CODAP_MySQL_connect("localhost", $user, $pass, $dbname);     //  works under MAMP....
 
-$command = $_REQUEST["c"];     //  this is the overall command, the only required part of the POST
+//  this is the overall command, the only required part of the POST:
+$command = $_REQUEST["c"];     
 
 switch ($command) {
     case 'getCases':
@@ -134,7 +136,7 @@ Then, in the php itself, we do this (the beginning of a fictional `foo.php`):
 ```
 include 'foo.establishCredentials.php';     //  tells us where the credentials are
 header('Access-Control-Allow-Origin: *');
-include '../common/TE_DBCommon.php';    // basic functions for managing connection and queries
+include '../common/TE_DBCommon.php';    // basic functions for connections and queries
 
 $DBH = CODAP_MySQL_connect("localhost", $user, $pass, $dbname);     //  works under MAMP....
 ```
