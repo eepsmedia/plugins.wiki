@@ -67,7 +67,7 @@ Let's see how to use the Fetch API. Here are two routines from `acs.DBconnect.js
     },
 
 ```
-In this example, suppose some other routine needs game data from the DB. It calls `await fish.phpConnector.getGameData()`. This is the bottom routine in the example. That function constructs the commands that php will need (they will be `$_REQUEST` variables on the inside) in the object `theCommands`. Then it asks `sendCommand` to send them.
+In this example, suppose some other routine needs cases from the DB. It calls `await acs.DBconenctor.getCasesFromDB()`. This is the bottom routine in the example. That function constructs the commands that php will need (they will be `$_REQUEST` variables on the inside) in the object `theCommands`. Then it asks `sendCommand` to send them.
 
 `sendCommand`, for its part, does a little dance. It:
 * translates the commands object into a `FormData` called `theBody`;
@@ -80,17 +80,7 @@ In this example, suppose some other routine needs game data from the DB. It call
 What happens when this `fetch(theRequest)` call hits the php?
 The basics of the communication is that `fetch()` specifies the URL of the `foo.php` file. The server runs the file; at the end, an `echo` statement is the text that gets returned.
 
-The `.php` file begins like this:
-```
-include 'foo.establishCredentials.php';     //  tells us where the credentials are
-header('Access-Control-Allow-Origin: *');
-include '../common/TE_DBCommon.php';    // basic functions for managing connection and queries
-
-$DBH = CODAP_MySQL_connect("localhost", $user, $pass, $dbname);     //  works under MAMP....
-```
-The `establishCredential.php` code defines `$user`, `$pass`, and `$dbname`. We will need the output of the connect function, `$DBH`, for every interaction with the database.
-
-Meanwhile, remember the javascript object `theCommands`? We have access to that in php; the object gets delivered as an associative array called `$_REQUEST`. So you will see something like this (from `acs.php`):
+Remember the javascript object `theCommands`? We have access to that in php; the object gets delivered as an associative array called `$_REQUEST`. So you will see something like this (from `acs.php`):
 ```
 $DBH = CODAP_MySQL_connect("localhost", $user, $pass, $dbname);     //  works under MAMP....
 
@@ -98,16 +88,11 @@ $command = $_REQUEST["c"];     //  this is the overall command, the only require
 
 switch ($command) {
     case 'getCases':
-        $params = array();
-        $params["n"] = $_REQUEST["n"];
-        $theVariables = $_REQUEST['atts'];  //  includes opening comma
-
-        $query = "SELECT " . $theVariables . " FROM peeps ORDER BY RAND( ) LIMIT :n";
-
-        $out = CODAP_MySQL_getQueryResult($DBH, $query, $params);
+        //   code to assemble query comes here, see below...
         break;
 
     case 'getAllAttributeInfo':
+        //   etc...
 ```
 So the js `theCommand = { c: "getCases" ... }` has yielded `$command = "getCases"` in php. We then use that command in a `switch`; there is a different section in the code for each command, switched by the `theCommand` value.
 
@@ -144,4 +129,59 @@ $credentials = array(
 ```
 As you can see, we store the credentials for a number of possible sites in this associative array. And the keys to the array ate the same as the `whence` variable. 
 
+Then, in the php itself, we do this (the beginning of a fictional `foo.php`):
+
+```
+include 'foo.establishCredentials.php';     //  tells us where the credentials are
+header('Access-Control-Allow-Origin: *');
+include '../common/TE_DBCommon.php';    // basic functions for managing connection and queries
+
+$DBH = CODAP_MySQL_connect("localhost", $user, $pass, $dbname);     //  works under MAMP....
+```
+The `establishCredential.php` code defines `$user`, `$pass`, and `$dbname`. We will need the output of the connect function, `$DBH`, for every interaction with the database.
+
+
 #### Constructing and executing queries
+Now let's look again at that `switch` structure:
+```
+$DBH = CODAP_MySQL_connect("localhost", $user, $pass, $dbname);     //  works under MAMP....
+$command = $_REQUEST["c"];     //  this is the overall command, the only required part of the POST
+
+switch ($command) {
+    case 'getCases':
+        $params = array();
+        $params["n"] = $_REQUEST["n"];
+        $theVariables = $_REQUEST['atts'];  //  includes opening comma
+
+        $query = "SELECT " . $theVariables . " FROM peeps ORDER BY RAND( ) LIMIT :n";
+
+        $out = CODAP_MySQL_getQueryResult($DBH, $query, $params);
+        break;
+
+    case 'getAllAttributeInfo':
+        //   etc...
+```
+As you see, our output `$out` is returned (synchronously) by `CODAP_MySQL_getQueryResult()`, which has three arguments:
+* the database handle `$DBH`
+* the query, a string that has parameters introduced by colons
+* the parameters, which is an associative array whose keys, preceded by colons, can go into the query, where the values will get substituted for them. 
+In our example, the sample size (which was originally a field in `theCommands` in js) becomes `:n` and installed in a `LIMIT` clause in the mySQL query.
+
+The function `CODAP_MySQL_getQueryResult()` is defined in `../common/TE_DBCommon.php`, which was included back up at the top. 
+
+Then, that variable `$out` gets converted to JSON, the `echo`-ed at the end of the php file:
+```
+switch ($command) {
+    case 'getCases':
+        //  stuff...
+        $out = something;
+        break;
+    case 'getDecoderInfo':
+        //  stuff...
+        $out = something else;
+        break;
+}
+
+$jout = json_encode($out);
+echo $jout;
+```
