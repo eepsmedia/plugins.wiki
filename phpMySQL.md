@@ -14,7 +14,7 @@ This communication is tricky and has changed over the years. We hope we're using
 We're using the `Fetch` API in javascript. Let's see how that looks on the javascript end of this communication, and then see what that looks like when we're in php.
 
 #### js to php: the javascript end
-Let's see how to use the Fetch API. Here are two routines from `fish.phpConnector.js` for your perusal:
+Let's see how to use the Fetch API. Here are two routines from `acs.DBconnect.js` for your perusal:
 
 ```
     sendCommand: async function (iCommands) {
@@ -49,15 +49,20 @@ Let's see how to use the Fetch API. Here are two routines from `fish.phpConnecto
         }
     },
 
-    getGameData: async function () {
+    getCasesFromDB : async function(iAtts) {
+        const tSampleSize = document.getElementById("sampleSizeInput").value;
+
+        let tAttNames = [];
+        iAtts.forEach( a => tAttNames.push("`" + a.name + "`" ));   //  iAtts is an array, we need a comma-separated string
+
         try {
-            const theCommands = {"c": "gameData", "gameCode": fish.state.gameCode};
-            const iData = await fish.phpConnector.sendCommand(theCommands);
+            const theCommands = {"c": "getCases", "atts": "," + tAttNames.join(','), "n" : tSampleSize};
+            const iData = await acs.DBconnect.sendCommand(theCommands);
             return iData;
         }
 
         catch (msg) {
-            console.log('get game data error: ' + msg);
+            console.log('getCasesFromDB() error: ' + msg);
         }
     },
 
@@ -73,6 +78,38 @@ In this example, suppose some other routine needs game data from the DB. It call
 
 #### js to php: the php end
 What happens when this `fetch(theRequest)` call hits the php?
+The basics of the communication is that `fetch()` specifies the URL of the `foo.php` file. The server runs the file; at the end, an `echo` statement is the text that gets returned.
+
+The `.php` file begins like this:
+```
+include 'foo.establishCredentials.php';     //  tells us where the credentials are
+header('Access-Control-Allow-Origin: *');
+include '../common/TE_DBCommon.php';    // basic functions for managing connection and queries
+
+$DBH = CODAP_MySQL_connect("localhost", $user, $pass, $dbname);     //  works under MAMP....
+```
+The `establishCredential.php` code defines `$user`, `$pass`, and `$dbname`. We will need the output of the connect function, `$DBH`, for every interaction with the database.
+
+Meanwhile, remember the javascript object `theCommands`? We have access to that in php; the object gets delivered as an associative array called `$_REQUEST`. So you will see something like this (from `acs.php`):
+```
+$DBH = CODAP_MySQL_connect("localhost", $user, $pass, $dbname);     //  works under MAMP....
+
+$command = $_REQUEST["c"];     //  this is the overall command, the only required part of the POST
+
+switch ($command) {
+    case 'getCases':
+        $params = array();
+        $params["n"] = $_REQUEST["n"];
+        $theVariables = $_REQUEST['atts'];  //  includes opening comma
+
+        $query = "SELECT " . $theVariables . " FROM peeps ORDER BY RAND( ) LIMIT :n";
+
+        $out = CODAP_MySQL_getQueryResult($DBH, $query, $params);
+        break;
+
+    case 'getAllAttributeInfo':
+```
+So the js `theCommand = { c: "getCases" ... }` has yielded `$command = "getCases"` in php. We then use that command in a `switch`; there is a different section in the code for each command, switched by the `theCommand` value.
 
 ### php to mySQL
 In PDO, there are two main phases: establishing credentials; and then actually constructing queries and executing them.
@@ -83,7 +120,6 @@ For access to the mySQL database, you need a database handle, and in order to ge
 For our plugin called `foo`, there might be a file called `root/cred/fooCred.php` that looks like this:
 ```
 <?php
-
 $credentials = array(
     "local" => array(        //  http://localhost:8888/foo/foo.php
         "dbname" => "foo",
@@ -104,7 +140,6 @@ $credentials = array(
         "pass" => "foo42^&%"
     )
 );
-
 ?>
 ```
 As you can see, we store the credentials for a number of possible sites in this associative array. And the keys to the array ate the same as the `whence` variable. 
