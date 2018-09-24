@@ -108,6 +108,8 @@ In PDO, there are two main phases: establishing credentials; and then actually c
 #### Establishing credentials
 This issue has its own page: see [Configuration](Configuration).
 
+A correct configuration specifies the various URLs needed as well as the values of the mySQL credentials such as `$user`, `$pass`, and `$dbname`.
+
 #### Constructing and executing queries
 Now let's look again at that `switch` structure:
 ```
