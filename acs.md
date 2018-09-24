@@ -17,4 +17,8 @@ Here is a list of the files and what they're responsible for:
 * `acs.userActions.js`: Has functions called directly when the user takes an action such as clicking a checkbox or, of course, asking for a sample.
 * `acs.DBconnect.js`: (née `phpConnect`) Contains functions that send commands to php in order to query the database. Asking for a sample triggers a call here to retrieve the sample from the database. This comes in as a JSON object.
 * `acs.CODAPConnect.js`: Contains all of the functions that interact with the CODAP platform, for example, for creating new items when the user requests a sample. The JSON from the database interaction becomes a `values` parameter in the request to CODAP.
+* `Attribute.js`: This is a class, really only a structure, that manages the various features of an 'attribute.' 
+We create one of these for each attribute selected by the user; we retrieve that set of columns from the database. 
+An `Attribute` contains the internal name of the attribute, the user-facing name, and other information such as a description. For example, `PINCP` is the total person's income, which we display as `TotalIncome`. 
+* `acs.php`: This is the php code called in `DBconnect`. It assembles and executes mySQL queries and reports the results back as JSON. Here, a typical query retrieves a number of records from the database. 
 * `acs.establishCredentials.php`: Note this is `php`! This file contains the URL of the file that contains the credentials. This file is not in a publicly-accessible place, and is not checked in to github. You can read about such files in the page about communicating with mySQL (referenced above).
