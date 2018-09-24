@@ -1,4 +1,4 @@
-#BARTY
+# BARTY
 This plugin is known as `barty` (for BART-year, as opposed to our first BART plugin, which has data for only one day).
 
 BARTy gives users access to (at this writing) one year of BART data: for each hour, and each pair of stations, you can learn the number of people who entered the system at the first station and exited at the second. This works out to over 10 million cases. 
@@ -21,3 +21,5 @@ For example, suppose you have the task of figuring out how many people took BART
 * Should you compare the data with a non-pride day? Which day? Only one?
 
 Of course, Tim prefers that we not give students these questions but let them come up with them themselves in a process of looking critically at partial solutions. 
+
+## The files
