@@ -106,7 +106,7 @@ So the js `theCommand = { c: "getCases" ... }` has yielded `$command = "getCases
 In PDO, there are two main phases: establishing credentials; and then actually constructing queries and executing them.
 
 #### Establishing credentials
-This issue has its own page: see
+This issue has its own page: see [Configuration](Configuration).
 
 #### Constructing and executing queries
 Now let's look again at that `switch` structure:
