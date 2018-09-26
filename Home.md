@@ -14,7 +14,7 @@ In this wiki. we will explain about the various CODAP plugins contained in here,
 * [BARTY](barty) &mdash; investigating patterns in BART data (done)
 * [ACS](acs) &mdash; a portal to ACS data (done)
 * [NHANES](nhanes) &mdash; a portal to NHANES data
-* [fish](fish) &mdash; a commons game about fishing
+* [fish](fish) &mdash; a commons game about fishing (done)
 * [xeno](xeno) &mdash; a game where you diagnose sick alien creatures
 * [geiger](geiger) &mdash; find the radioactive speck!
 
