@@ -11,8 +11,8 @@ In this wiki. we will explain about the various CODAP plugins contained in here,
 ***
 
 * [Stebbins](Stebbins) &mdash; natural selection environment
-* [BARTY](barty) &mdash; investigating patterns in BART data
-* [ACS](acs) &mdash; a portal to ACS data
+* [BARTY](barty) &mdash; investigating patterns in BART data (done)
+* [ACS](acs) &mdash; a portal to ACS data (done)
 * [NHANES](nhanes) &mdash; a portal to NHANES data
 * [fish](fish) &mdash; a commons game about fishing
 * [xeno](xeno) &mdash; a game where you diagnose sick alien creatures
