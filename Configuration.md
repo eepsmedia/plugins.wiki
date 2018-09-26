@@ -18,7 +18,7 @@ Let's look at each of these in turn.
 ### The _whence_ variable
 The variable `whence` is a string that identifies instantiations of the plugin. For example, when running on Tim's laptop, `whence` is `"local"`. When running on eeps, it's `"eeps"`. 
 
-`whence` is defined (nearly consistently) high up in `foo.js`. Here is the beginning of `acs.js`:
+`whence` is defined (nearly consistently) high up in `foo.js` or `foo.constants.js`. Here is the beginning of `acs.js`:
 
 ```
 let acs = {
