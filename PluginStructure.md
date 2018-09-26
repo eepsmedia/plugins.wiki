@@ -59,8 +59,18 @@ let foo = {           //  top level global
 ```
 at the top of this file. Note that this is where `foo.state` gets defined.
 
+## foo.manager.js (or fooManager.js)
+Especially in early plugins, a controller singleton that manages a lot of the back-and-forth between data, model, and UI.
+
 ## foo.constants.js
-Sometimes the object `foo.constants` gets its own file; sometimes it lives in `foo.js`.
+Sometimes the object `foo.constants` gets its own file; sometimes it lives in `foo.js`. The constants file often defines the version and the "whence." Barty's `barty.constants.js`, for example, begins this way:
+```
+barty.constants = {
+    version: "002j",
+    whence : "local",
+
+    kBARTYDataSetName : "barty",
+```
 
 ## foo.CODAPConnect.js
 Sometimes `fooCODAPConnect.js` or simply `CODAPconnect.js` or other variants. In ay case, defines the object `foo.CODAPConnect` or `foo.connector`.
