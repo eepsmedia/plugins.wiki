@@ -7,7 +7,7 @@ And if other people are also playing, you might be prudent but some other person
 
 So there are social/ecological/economic lessons to be learned. From a plugin/software point of view, the innovation here is that we have multiple players interacting in the same game world. That means we need a persistent and accessible game state; we do that with a mySQL database (ideally upgraded to Firebase by someone better than Tim!).
 
-Some notes on how this works form the user's POV:
+## Some notes on how this works from the user's POV:
 * At the beginning, you can choose whether to join a game or create one. If you choose to create one, you get a code &mdash; three words separated by dots, e.g., `have.light.wombat` &mdash; that you can share with others, and which they can enter to join your game. 
 * You enter a name to identify yourself, but that is not checked, Tim thinks, for uniqueness within the game. This is a prototype!
 * There is a limit to the number of fish you can take. You can find that out by experience.
@@ -17,7 +17,9 @@ Some notes on how this works form the user's POV:
 * By the way: This means that if a player walks away, everyone else is stuck. Again, this is a prototype: we have not implemented some kind of override mechanism.
 * You don't know how much money you get for your fish until the end of the turn. The idea is that all players participate in the fish market. Supply and demand? Yes, at higher levels. 
 * If you know what you want your move to be, you can automate the pressing of that button. Similarly, the game creator (the "chair") can automate that button, in which case the next turn begins whenever everyone has finished their turn.
+* The game ends (as you will discover) when either you get to a particular year (2060) or someone goes broke. If the latter, everybody loses. If the former, we look at the fish population. If it is deemed "sufficient," everybody wins; otherwise everybody loses. That is, individuals do not win or lose. Ooooooh. This suggests a group goal: win the game with the most money possible. 
 * When you're playing, you get CODAP data on your work only. At the end of a game, you get the same records for all players in a separate table (`Historical Fishing Records`).
+
 ## Files
 * `fish.html`: The html file. Contains the basic structure of the UI, paths to all the javascript code, and a link to `fish.initialize()`.
 * `fish.css`: Styles the UI.
