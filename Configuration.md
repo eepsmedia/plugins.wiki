@@ -1,7 +1,9 @@
-# Configuration
+# Deployment and Configuration
 How do you install a plugin on a new server?
 
-Basically, move the plugin's folder to the server and you're almost done. 
+Basically, move the plugin's folder to the server and you may be nearly done. Make sure that the `common` folder is at the same level as it is in this repository so that the paths in the `html` file will work. 
+
+Of course you should test it. We have seen situations in which changes in required versions, deprecated functions, etc., create problems as software ages or as we deploy on servers that have different versions of some tools.
 
 ## Establishing credentials: If the plugin uses an external database
 (Or just needs php for some reason)
