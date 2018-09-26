@@ -23,3 +23,19 @@ For example, suppose you have the task of figuring out how many people took BART
 Of course, Tim prefers that we not give students these questions but let them come up with them themselves in a process of looking critically at partial solutions. 
 
 ## The files
+* `barty.html`: The overall UI, etc.
+* `barty.js`: this contains the central initialization method, and defines the global `barty`.
+* `barty.constants.js`: contains `barty.constants`. Here is where `whence` and the php paths are defined. 
+* `barty.css`: styling the html
+* `barty.ui.js`: vast file that adjusts visibility, contents of controls, formats of strings, etc., and responds to user changes to their selection criteria. Inlater plugins, some of this would be in a `userActions` file.
+* `bartyManager.js`: the main controller, defines `barty.manager.` Importantly, assembles the `POST` parameters its method `doBucketOfData` sends to PHP. NOTE: this whole mechanism ought to be updated to use the Fetch interface; we would use that and make a `barty.phpConnect` file.
+* `bartyCODAPConnector.js`: establishes communication with CODAP, and outputs any data items received from the DB.
+* `bartyMeetings.js`: regulates the meetings parameters and count adjustments if there is a secret meeting.
+* `bartStations.js`: defines the JSON object `barty.stations` that makes the `stations` table in the mySQL obsolete.
+* `php/getBARTYdata.php`: receives a POST from `barty.manager', then uses PDO (thankfully) to extract the specified data from the DB.
+* `php/establishCredentials.php`: refers to the publicly-inaccessible credentials file that contains mySQL passwords. requires that `whence` be set properly.
+* `sql/barty entire 2015.sql`: A huge (533 MB) SQL file containing all of the data for 2015. 
+
+### SQL tables
+* `hours` : The large, 10M record file, one for each hour between each pair of stations
+* `stations` : One record per station (total 50). Not used, I think, as all of the data are in `barty.stations`.
