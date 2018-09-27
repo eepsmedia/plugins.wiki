@@ -34,10 +34,11 @@ This is more complex than the set for `acs`. The problem is that there is not ju
 
 ### tables about the data
 * `metatable`: a table listing the five tables above. 
-* `varlist`: 154 records. A table with one record for each variable. One field is `TABLEID`, which links to `metatable` and tells you which table the data for that variable come from. Records also include units, descriptions from the documentation, and `NAMEOUT`, which is the name we give to the variable when we display it in CODAP. 
+* `varlist`: 154 records. A table with one record for each variable. One field is `TABLEID`, which links to `metatable` and tells you which table the data for that variable come from. Records also include units, descriptions from the documentation, and `NAMEOUT`, which is the name we give to the variable when we display it in CODAP. For example, in this table, you learn that the variable named `RIAGRNDR`, we will call `Sex`.
 
 ### decoding table
 The data in the data tables are impenetrable for categorical values: coded as integers, mostly. So to display these values we need to decode them.
 * `decoder`: Three columns: `VARNAME`, `CODE`, and `RESULT`. So you will see, for example, `{VARNAME : RIAGRNDR, CODE : 1, RESULT : Male}`. When we output a value, if the varname/code combination exists in this table, we substitute `RESULT` for `CODE`.
+
 And also,
 * `searches`: One record for every search a user has made. Currently 11,948, but always increasing. Could be fodder for an interesting study!
