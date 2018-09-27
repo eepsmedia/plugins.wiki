@@ -19,11 +19,11 @@ The data are stored in a MySQL database, so we need php to access that. Details 
 ### php
 These are in the main folder
 * `nhanes.php`: The main php file, where the commands (telling what to do, how many cases to get, what attributes, etc.) are converted into MySQL queries, using the PDO API.
-* `nhames.establishCredentials.php`: Contains the path to the secret credentials file. Defines values for the database password, username, etc.
+* `nhanes.establishCredentials.php`: Contains the path to the secret credentials file. Defines values for the database password, username, etc.
 
 
 ## MySQL Tables
-This is more complex than the set for `acs`. The problem is that there is not just one table to hold the actual data; instead, the data are segregated into different files, based, apparently, on which people get tested for what. For example, children are not asked about sexual partners. Apparently, the `demog` (demographics) table is a master that contains everybody. The tables are linked by unique person IDs. 
+This is more complex than the set for `acs`. The problem is that there is not just one table to hold the actual data; instead, the data are segregated into different files, based, apparently, on which people get tested for what. For example, children are not asked about sexual partners. Apparently, the `demog` (demographics) table is a master that contains everybody. The tables are linked by unique person IDs stored in a column called `SEQN`, presumably, sequence number.
 
 ### data tables
 * `demog`: 10122 records, perhaps the entire 2003 sample. Has demographic information, encoded. We will speak of decoding soon.
