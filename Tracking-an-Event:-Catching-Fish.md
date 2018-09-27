@@ -33,7 +33,7 @@ This is in `fish.userActions.js`. An abbreviated version of the function looks l
         } 
     },
 ```
-1. This should never evaluate to false, so we will ignore it for now
+1. This should never evaluate to `false`, so we will ignore it for now
 2. We maintain some variables about the "player state" and the "game state" to determine what's possible at 
 any given time. We have been fishing; now we're selling. The `.ui` methods will use this to keep the **catch** button invisible.
 3. The model takes the number we want to catch, `tSought`, and makes an object `tCatchModelResult` containing useful things. More on that soon.
