@@ -11,6 +11,7 @@ In this wiki. we will explain about the various CODAP plugins contained in here,
 ***
 
 * [Stebbins](Stebbins) &mdash; natural selection environment
+* [stella](stella) &mdash; stellar astronomy simulation
 * [BARTY](barty) &mdash; investigating patterns in BART data (done)
 * [ACS](acs) &mdash; a portal to ACS data (done)
 * [NHANES](nhanes) &mdash; a portal to NHANES data (done)
@@ -18,4 +19,7 @@ In this wiki. we will explain about the various CODAP plugins contained in here,
 * [xeno](xeno) &mdash; a game where you diagnose sick alien creatures
 * [arbor](arbor) &mdash; a tool for making diagnostic or regression trees by hand
 * [geiger](geiger) &mdash; find the radioactive speck!
+* [timer](timer) &mdash; collect data from a timer
+* [journal/univ](journal/univ) &mdash; reboot of the nature-of-science project using CODAP
+
 
