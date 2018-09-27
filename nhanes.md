@@ -8,7 +8,7 @@ The data are stored in a MySQL database, so we need php to access that. Details 
 
 ## Files
 * `nhanes.html`: The usual: the layout plus links to the javascript files. 
-* `nhanes.js`: The main controller, also defines the global `nhanes`. `whence` is defines in here.
+* `nhanes.js`: The main controller, also defines the global `nhanes`. `whence` is defined in here.
 * `nhanes.css`: Styles for the page.
 * `nhanes.constants.js`: Constants. These include `version` and the php paths.
 * `nhanes.ui.js`: In charge of updating the UI so that visibility and text reflect the state of the user's choices. This also includes creating the html for stuff like lists of checkboxes for the attributes, etc. 
