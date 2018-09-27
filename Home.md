@@ -7,7 +7,7 @@ In this wiki. we will explain about the various CODAP plugins contained in here,
 * [Common](common) &mdash; a folder of common files, often included in plugins
 * [php and mySQL](phpMySQL) &mdash; how we connect to databases in these early versions
 * [Configuration](Configuration) &mdash; how to put these things on a new server
-* [Example of an event in action](Tracking an Event: Catching Fish)  &mdash; See how a user catches fish
+* [Example of an event in action](Tracking01)  &mdash; See how a user catches fish
 
 ***
 
