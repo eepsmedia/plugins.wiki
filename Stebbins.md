@@ -12,17 +12,17 @@ At the apex of this game's fame, it led the user to help an automated predator, 
 * `steb.manager.js`: The main controller. Lots of complexity here. Includes a lot of controller functionality and some really arcane code for saving that should probably be modernized.
 `steb.ui.js`: Handles strings, appearance, visibility, etc., as well as many functions that could sensibly go into a `steb.userAction.js` file &mdash; but this was written early.
 `steb.color.js`: many color utility methods and more. Things about predator vision which have no effect in ordinary use.
-`steb.model.js`: an elaborate file that maintains and updates all of the information (including position and velocity) about all of the stebbers and all of the crud. It even includes the code that governs how they run away from a meal event.
-`steb.options.js`: This controls the values of various options. 
-`steb.predator.js`: If there ever is a predator, this singleton has its methods.
-`steb.score.js`: maintains and updates the crude scoring system
-`steb.CODAPconnect.js`: contains data context setup information as well as methods for adding new records.
+* `steb.model.js`: an elaborate file that maintains and updates all of the information (including position and velocity) about all of the stebbers and all of the crud. It even includes the code that governs how they run away from a meal event.
+* `steb.options.js`: This controls the values of various options. 
+* `steb.predator.js`: If there ever is a predator, this singleton has its methods.
+* `steb.score.js`: maintains and updates the crude scoring system
+* `steb.CODAPconnect.js`: contains data context setup information as well as methods for adding new records.
 
 `Stebber.js`: A class `Stebber`, for the stebbers themselves. 
 `Crud`: a class for the Crud, defined in `CrudVuew.js`
 
 ### views
-`StebberView.js`: a view class for `Stebber`s.
-`CrudView.js`: a view class for `Crud`.
-`steb.worldView.js`: this view contains all of the stebber- and crud-views as they move around. It also is responsible for various bulk changes to views such as changes to all of the Crud colors, when that happens.
-`steb.colorBoxView.js`: This is for making a rectangle with a particular color that shows the background and a Stebber or Crud. This is for the options panel. 
+* `StebberView.js`: a view class for `Stebber`s.
+* `CrudView.js`: a view class for `Crud`.
+* `steb.worldView.js`: this view contains all of the stebber- and crud-views as they move around. It also is responsible for various bulk changes to views such as changes to all of the Crud colors, when that happens.
+* `steb.colorBoxView.js`: This is for making a rectangle with a particular color that shows the background and a Stebber or Crud. This is for the options panel. 
