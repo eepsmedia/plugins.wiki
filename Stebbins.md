@@ -18,8 +18,8 @@ At the apex of this game's fame, it led the user to help an automated predator, 
 * `steb.score.js`: maintains and updates the crude scoring system
 * `steb.CODAPconnect.js`: contains data context setup information as well as methods for adding new records.
 
-`Stebber.js`: A class `Stebber`, for the stebbers themselves. 
-`Crud`: a class for the Crud, defined in `CrudVuew.js`
+* `Stebber.js`: A class `Stebber`, for the stebbers themselves. 
+* `Crud`: a class for the Crud, defined in `CrudVuew.js`
 
 ### views
 * `StebberView.js`: a view class for `Stebber`s.
