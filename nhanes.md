@@ -25,6 +25,12 @@ These are in the main folder
 ## MySQL Tables
 This is more complex than the set for `acs`. The problem is that there is not just one table to hold the actual data; instead, the data are segregated into different files, based, apparently, on which people get tested for what. For example, children are not asked about sexual partners. Apparently, the `demog` (demographics) table is a master that contains everybody. The tables are linked by unique person IDs stored in a column called `SEQN`, presumably, sequence number.
 
+As a consequence, the queries that MySQL ultimately sees are more complicated than the usual ones we make. Here is one that asks for sex, age, diastolic blood pressure, and cholesterol:
+```
+SELECT t1.RIAGENDR,t1.RIDAGEYR,t3.BPXDAR,t4.LBXSCH FROM demog as t1,bp as t3,biochem as t4 WHERE t1.SEQN = t3.SEQN AND t1.SEQN = t4.SEQN ORDER BY RAND( ) LIMIT 10
+```
+The elements of that query are constructed in `nhanes.DBconnect.getCasesFromDB()`
+
 ### data tables
 * `demog`: 10122 records, perhaps the entire 2003 sample. Has demographic information, encoded. We will speak of decoding soon.
 * `biochem`: biochemistry, aka bloodwork. 6,990 records, so not everybody got these tests.
