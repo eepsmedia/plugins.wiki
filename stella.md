@@ -9,7 +9,7 @@ There is also complexity in the data. The user has CODAP tables for...
 * Spectroscopy results
 * Other results
 
-The "other results" can contain simple results such as x or y astrometric observations, or more complex conclusions such as a stellar temperature. So it's heterogeneous. This creates the (unsolved) problem of coping with tidy data sets: the table itself has very general and flexible columns for `type` and `values` (and things like `units`) so that very differing results can be stored as, for example, `{x : 67.2, temp  14500}`.
+The "other results" can contain simple results such as x or y astrometric observations, or more complex conclusions such as a stellar temperature. So it's heterogeneous. This creates the (unsolved) problem of coping with tidy data sets: the table itself has very general and flexible columns for `type` and `values` (and things like `units`) so that very differing results can be stored as, for example, `{x : 67.2, temp :  14500}`.
 
 The format of that table, and other things, work together to make this an interesting and computational-thinking-rich data analysis experience for students, even those not studying astronomy. "Awash in data" R Us.
 
