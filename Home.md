@@ -12,7 +12,7 @@ In this wiki. we will explain about the various CODAP plugins contained in here,
 ***
 
 * [Stebbins](Stebbins) &mdash; natural selection environment (done)
-* [stella](stella) &mdash; stellar astronomy simulation
+* [stella](stella) &mdash; stellar astronomy simulation (done)
 * [BARTY](barty) &mdash; investigating patterns in BART data (done)
 * [ACS](acs) &mdash; a portal to ACS data (done)
 * [NHANES](nhanes) &mdash; a portal to NHANES data (done)
