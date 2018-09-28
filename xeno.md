@@ -15,7 +15,11 @@ The purpose is to give students experience with the very idea of a tree so that 
 ## Communication with Arbor
 When we ask for the tree to diagnose our new cases, a cascade of notifications has to occur. The problem is that this plugin cannot communicate directly with the arbor plugin. Therefore we use CODAP and the data itself to communicate.
 
-Our `creatures` dataset is the key. When the user presses the button to create and automatically diagnose a set of cases, that calls `xeno.autoDiagnose()` (in `xeno.js`). That causes the cases to be created, with null values for the diagnosis, and with a `source` field set to `auto`. These are emitted into `creatures` in CODAP. At this point, arbor has been waiting for new cases to be created in that same dataset (data context). If the new cases are marked as `auto`, the tree performs a diagnosis and updates the `creatures` record to reflect that. Then, this plugin &mdash; which is also watching for updates to `creatures` &mdash; retrieves the cases and evaluates the diagnoses, updating the case again by setting the `analysis` value to `TP`, `FP`, etc., depending on whether the tree's diagnosis was correct. This final setting of the `analysis` happens in `xenoConnect.processUpdateCaseNotification()`.
+Our `creatures` dataset is the key. 
+1. When the user presses the button to create and automatically diagnose a set of cases, that calls `xeno.autoDiagnose()` (in `xeno.js`). 
+2. That causes the cases to be created, with null values for fields `diagnosis` and `analysis`, and with a `source` field set to `auto`. These are emitted into `creatures` in CODAP. 
+3. At this point, arbor has been waiting for new cases to be created in that same dataset (data context). If the new cases are marked as `auto`, the tree performs a diagnosis and updates the `creatures` record to reflect that. 
+4. Then, this plugin &mdash; which is also watching for updates to `creatures` &mdash; retrieves the cases and evaluates the diagnoses, updating the case again by setting the `analysis` value to `TP`, `FP`, etc., depending on whether the tree's diagnosis was correct. This final setting of the `analysis` happens in `xenoConnect.processUpdateCaseNotification()`.
 
 ## Files
 * `xeno.html`: the basic UI for this plugin, plus paths to the js. 
