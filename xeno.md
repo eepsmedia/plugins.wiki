@@ -12,10 +12,15 @@ In this initial version, you get or lose points depending on how good your diagn
 
 The purpose is to give students experience with the very idea of a tree so that when they use more sophisticated tools they will better understand what they are doing.
 
+## Communication with Arbor
+When we ask for the tree to diagnose our new cases, a cascade of notifications has to occur. The problem is that this plugin cannot communicate directly with the arbor plugin. Therefore we use CODAP and the data itself to communicate.
+
+Our `creatures` dataset is the key. When the user presses the button to create and automatically diagnose a set of cases, that calls `xeno.autoDiagnose()` (in `xeno.js`). That causes the cases to be created, with null values for the diagnosis, and with a `source` field set to `auto`. These are emitted into `creatures` in CODAP. At this point, arbor has been waiting for new cases to be created in that same dataset (data context). If the new cases are marked as `auto`, the tree performs a diagnosis and updates the `creatures` record to reflect that. Then, this plugin &mdash; which is also watching for updates to `creatures` &mdash; retrieves the cases and evaluates the diagnoses, updating the case again by setting the `analysis` value to `TP`, `FP`, etc., depending on whether the tree's diagnosis was correct. This final setting of the `analysis` happens in `xenoConnect.processUpdateCaseNotification()`.
+
 ## Files
 * `xeno.html`: the basic UI for this plugin, plus paths to the js. 
 * `xeno.css`: style the html. Note that the layout uses `grid`. 
-* `xeno.js`: defines the global `xeno`, acts as a controller, responds to control inputs, etc. Also manages everything that would ordinarily be in `xeno.ui.js`, but this is relatively simple, so everything is here.
+* `xeno.js`: defines the global `xeno`, acts as a controller, responds to control inputs, etc. Also manages everything that would ordinarily be in `xeno.ui.js`, but this is relatively simple, so everything is here. `xeno.constants` is in this file; that's where you will find `version`.
 * `xeno.model.js`: Generates new cases. Also has the algorithm for doing so based on the malady chosen; that's in the object `xeno.model.maladies`.
 * `xeno.strings.js`: Localization! If you import the url with `?lang=de`, it will show up more or less in German.
 * `xenoConnect.js`: manages the connections with CODAP. Includes sending new creatures to the `creatures` table, including in response to diagnoses made in the tree.
