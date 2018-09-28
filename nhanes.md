@@ -27,7 +27,9 @@ This is more complex than the set for `acs`. The problem is that there is not ju
 
 As a consequence, the queries that MySQL ultimately sees are more complicated than the usual ones we make. Here is one that asks for sex, age, diastolic blood pressure, and cholesterol:
 ```
-SELECT t1.RIAGENDR,t1.RIDAGEYR,t3.BPXDAR,t4.LBXSCH FROM demog as t1,bp as t3,biochem as t4 WHERE t1.SEQN = t3.SEQN AND t1.SEQN = t4.SEQN ORDER BY RAND( ) LIMIT 10
+SELECT t1.RIAGENDR,t1.RIDAGEYR,t3.BPXDAR,t4.LBXSCH 
+     FROM demog as t1,bp as t3,biochem as t4 
+     WHERE t1.SEQN = t3.SEQN AND t1.SEQN = t4.SEQN ORDER BY RAND( ) LIMIT 10
 ```
 The elements of that query are constructed in `nhanes.DBconnect.getCasesFromDB()`
 
