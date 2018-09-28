@@ -18,7 +18,7 @@ When we ask for the tree to diagnose our new cases, a cascade of notifications h
 Our `creatures` dataset is the key. 
 1. When the user presses the button to create and automatically diagnose a set of cases, that calls `xeno.autoDiagnose()` (in `xeno.js`). 
 2. That causes the cases to be created, with null values for fields `diagnosis` and `analysis`, and with a `source` field set to `auto`. These are emitted into `creatures` in CODAP. 
-3. At this point, arbor has been waiting for new cases to be created in that same dataset (data context). If the new cases are marked as `auto`, the tree performs a diagnosis and updates the `creatures` records for `diagnosis` and `analysis`, setting the `analysis` value to `TP`, `FP`, etc., depending on whether the tree's diagnosis was correct to reflect that. 
+3. At this point, arbor has been waiting for new cases to be created in that same dataset (data context). If the new cases are marked as `auto`, the tree performs a diagnosis and updates the `creatures` records for `diagnosis` and `analysis`, setting the `analysis` value to `TP`, `FP`, etc., depending on whether the tree's diagnosis was correct. 
 4. Then, this plugin &mdash; which is also watching for updates to `creatures` &mdash; retrieves the new cases and evaluates the results, updating the display to tell the user how many of the new diagnoses were correct. This happens in `xenoConnect.processUpdateCaseNotification()`.
 
 ## Files
