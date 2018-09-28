@@ -17,11 +17,11 @@ In this wiki. we will explain about the various CODAP plugins contained in here,
 * [ACS](acs) &mdash; a portal to ACS data 
 * [NHANES](nhanes) &mdash; a portal to NHANES data 
 * [fish](fish) &mdash; a commons game about fishing
+* [xeno](xeno) &mdash; a game where you diagnose sick alien creatures
 
 ***
 ### Still to be written up...
 
-* [xeno](xeno) &mdash; a game where you diagnose sick alien creatures
 * [arbor](arbor) &mdash; a tool for making diagnostic or regression trees by hand
 * [geiger](geiger) &mdash; find the radioactive speck!
 * [timer](timer) &mdash; collect data from a timer
