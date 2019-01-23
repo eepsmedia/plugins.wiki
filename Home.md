@@ -10,14 +10,8 @@ In this wiki. we will explain about the various CODAP plugins contained in here,
 * [Example of an event in action](Tracking01)  &mdash; See how a user catches fish
 
 ***
-
-* [Stebbins](Stebbins) &mdash; natural selection environment 
-* [stella](stella) &mdash; stellar astronomy simulation 
-* [BARTY](barty) &mdash; investigating patterns in BART data
-* [ACS](acs) &mdash; a portal to ACS data 
-* [NHANES](nhanes) &mdash; a portal to NHANES data 
-* [fish](fish) &mdash; a commons game about fishing
-* [xeno](xeno) &mdash; a game where you diagnose sick alien creatures
+### New ones from 2019 onward!
+* [Snapper](snapper) $mdash; a tool for collecting "snapshots" of measure values as sliders change
 
 ***
 ### Still to be written up...
@@ -26,5 +20,16 @@ In this wiki. we will explain about the various CODAP plugins contained in here,
 * [geiger](geiger) &mdash; find the radioactive speck!
 * [timer](timer) &mdash; collect data from a timer
 * [journal/univ](journal/univ) &mdash; reboot of the nature-of-science project using CODAP
+
+***
+### Given away to Concord
+
+* [Stebbins](Stebbins) &mdash; natural selection environment 
+* [stella](stella) &mdash; stellar astronomy simulation 
+* [BARTY](barty) &mdash; investigating patterns in BART data
+* [ACS](acs) &mdash; a portal to ACS data 
+* [NHANES](nhanes) &mdash; a portal to NHANES data 
+* [fish](fish) &mdash; a commons game about fishing
+* [xeno](xeno) &mdash; a game where you diagnose sick alien creatures
 
 
