@@ -11,7 +11,7 @@ In this wiki. we will explain about the various CODAP plugins contained in here,
 
 ***
 ### New ones from 2019 onward!
-* [Snapper](snapper) $mdash; a tool for collecting "snapshots" of measure values as sliders change
+* [Snapper](snapper) &mdash; a tool for collecting "snapshots" of measure values as sliders change
 
 ***
 ### Still to be written up...
