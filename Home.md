@@ -8,6 +8,7 @@ In this wiki. we will explain about the various CODAP plugins contained in here,
 * [php and mySQL](phpMySQL) &mdash; how we connect to databases in these early versions
 * [Configuration](Configuration) &mdash; how to put these things on a new server
 * [Example of an event in action](Tracking01)  &mdash; See how a user catches fish
+* [How to munge NHANES data](NHANEStoMySQL) &mdash; The path from SAS transport to MySQL
 
 ***
 ### New ones from 2019 onward!
