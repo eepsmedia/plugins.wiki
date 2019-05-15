@@ -19,6 +19,6 @@ Using `Sequel Pro`, choose `File\Import` and select the `.csv`. Check that the c
 
 ## Additional munging
 
-For the data to appear in the NHANES plugin, you also need to
+For the data to appear in the NHANES plugin, you also need to do the following in `MySQL` (probably in `Sequel Pro`).
 * Make sure whatever (new) variables you want to appear in the interface are identified in the `varlist` table. 
 * Be sure that any values that need translating are listed (keyed by the internal variable name) in the `decoder` table.
