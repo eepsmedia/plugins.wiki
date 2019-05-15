@@ -6,6 +6,9 @@ The NHANES site lets you download SAS transport files (`.xpt`). But for our syst
 
 Do this is `RStudio`. Here is example code:
 ```
+open(tidyverse)
+library(data.table)
+
 bp <- read_xpt("BPX_I.xpt")
 fwrite(bp, file="bp.csv")
 
