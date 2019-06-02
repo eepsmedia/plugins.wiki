@@ -9,6 +9,7 @@ In this wiki. we will explain about the various CODAP plugins contained in here,
 * [Configuration](Configuration) &mdash; how to put these things on a new server
 * [Example of an event in action](Tracking01)  &mdash; See how a user catches fish
 * [How to munge NHANES data](NHANEStoMySQL) &mdash; The path from SAS transport to MySQL
+* [Handling data in portals](dataInPortals) &mdash; Using **blodgett** as our example, with special attention to time
 
 ***
 ### New ones from 2019 onward!
