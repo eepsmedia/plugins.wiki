@@ -13,7 +13,10 @@ In this wiki. we will explain about the various CODAP plugins contained in here,
 
 ***
 ### New ones from 2019 onward!
+* [NHANES 15](nhanes15) &mdash; like NHANES, but from 2015 instead of 2003. Slightly different attributes
 * [Snapper](snapper) &mdash; a tool for collecting "snapshots" of measure values as sliders change
+* [Galileo](jove) &mdash; play Galileo! Observe moons and infer which is which and orbital periods
+* [Blodgett Forest](blodgett) &mdash; One year's data from the Blodgett research forest in California
 
 ***
 ### Still to be written up...
