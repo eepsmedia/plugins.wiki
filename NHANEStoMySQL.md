@@ -2,17 +2,32 @@
 
 The NHANES site lets you download SAS transport files (`.xpt`). But for our system to use them, we need them in `MySQL` (or some other database that we will access from CODAP/JS).
 
+## Download SAS Transport file
+On the NHANES site, click the download button. I have been keeping the relevant files to be uploaded in  `content/Projects/NHANES 2015–2016/nhanes15`. Our example file is for biochemistry, the "standard biochemistry profile," which includes stuff like Sodium and Iron. Its file name is `BIOPRO_I.XPT`.
+
 ## SAS transport to CSV
 
 Do this is `RStudio`. Here is example code:
 ```
-open(tidyverse)
+library(tidyverse)
 library(data.table)
 
-bp <- read_xpt("BPX_I.xpt")
-fwrite(bp, file="bp.csv")
+biochem <- read_xpt("BIOPRO_I.xpt")
+fwrite(biochem, file="biochem.csv")
 
 ```
+
+But if you haven't just done this, there will be errors. be sure `tidyverse` is loaded. That's in the **Packages** tab 
+
+
+## Alternate path
+See https://www.statmethods.net/input/importingdata.html.
+
+```
+library(Hmisc)
+biochem <- sasxport.get("BIOPRO_I.xpt")
+```
+
 ## CSV to MySQL
 
 Using `Sequel Pro`, choose `File\Import` and select the `.csv`. Check that the column headings are correct; the most common mistake for me has been to fail to indicate that this is going to be a new table. 
