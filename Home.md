@@ -17,6 +17,7 @@ In this wiki. we will explain about the various CODAP plugins contained in here,
 * [Snapper](snapper) &mdash; a tool for collecting "snapshots" of measure values as sliders change
 * [Galileo](jove) &mdash; play Galileo! Observe moons and infer which is which and orbital periods
 * [Blodgett Forest](blodgett) &mdash; One year's data from the Blodgett research forest in California
+* [NOAA](noaa-cdo) &mdash; Retrieve data from the NOAA daily or monthly feed.
 * [Spreader](spreader) &mdash; De-tidify a tidy dataset, spreading data out into new columns. See the link.
 
 ***
